@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Warm and inviting color palette */
+    --background: 32 45% 97%;
+    --foreground: 25 30% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 25 30% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 25 30% 20%;
+
+    /* Primary - soft teal for trust and growth */
+    --primary: 180 55% 48%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 180 60% 58%;
+
+    /* Secondary - light peach for warmth */
+    --secondary: 25 85% 95%;
+    --secondary-foreground: 180 55% 48%;
+
+    /* Muted - warm neutrals */
+    --muted: 30 40% 94%;
+    --muted-foreground: 25 20% 45%;
+
+    /* Accent - warm orange for energy */
+    --accent: 28 90% 62%;
+    --accent-foreground: 0 0% 100%;
+    --accent-glow: 28 95% 72%;
+
+    /* Success - fresh green */
+    --success: 155 65% 50%;
+    --success-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 25% 88%;
+    --input: 30 30% 92%;
+    --ring: 180 55% 48%;
+
+    --radius: 0.75rem;
+
+    /* Beautiful gradients */
+    --gradient-bg: linear-gradient(135deg, hsl(32 45% 97%), hsl(180 35% 95%));
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%), hsl(32 30% 98%));
+    --gradient-primary: linear-gradient(135deg, hsl(180 55% 48%), hsl(180 60% 58%));
+    --gradient-accent: linear-gradient(135deg, hsl(28 90% 62%), hsl(28 95% 72%));
+    --gradient-warm: linear-gradient(135deg, hsl(28 90% 70%), hsl(340 85% 68%));
+    
+    /* Soft shadows for depth */
+    --shadow-soft: 0 2px 16px -2px hsl(25 30% 20% / 0.08);
+    --shadow-medium: 0 4px 24px -4px hsl(25 30% 20% / 0.12);
+    --shadow-glow: 0 0 24px hsl(180 60% 58% / 0.35);
+    --shadow-accent-glow: 0 0 28px hsl(28 90% 62% / 0.45);
+
+    /* Smooth transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
+    --background: 25 25% 14%;
+    --foreground: 32 30% 92%;
+
+    --card: 25 22% 18%;
+    --card-foreground: 32 30% 92%;
+
+    --popover: 25 22% 18%;
+    --popover-foreground: 32 30% 92%;
+
+    --primary: 180 60% 55%;
+    --primary-foreground: 25 25% 14%;
+    --primary-glow: 180 65% 65%;
+
+    --secondary: 25 20% 22%;
+    --secondary-foreground: 32 30% 92%;
+
+    --muted: 25 20% 20%;
+    --muted-foreground: 30 15% 58%;
+
+    --accent: 28 85% 65%;
+    --accent-foreground: 0 0% 100%;
+    --accent-glow: 28 90% 75%;
+
+    --success: 155 65% 55%;
+    --success-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 65%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 25 20% 26%;
+    --input: 25 20% 24%;
+    --ring: 180 60% 55%;
+
+    --gradient-bg: linear-gradient(135deg, hsl(25 25% 14%), hsl(25 22% 18%));
+    --gradient-card: linear-gradient(135deg, hsl(25 22% 18%), hsl(25 20% 20%));
+    --gradient-primary: linear-gradient(135deg, hsl(180 60% 55%), hsl(180 65% 65%));
+    --gradient-accent: linear-gradient(135deg, hsl(28 85% 65%), hsl(28 90% 75%));
+    --gradient-warm: linear-gradient(135deg, hsl(28 85% 60%), hsl(340 75% 58%));
+    
+    --shadow-soft: 0 2px 16px -2px hsl(0 0% 0% / 0.35);
+    --shadow-medium: 0 4px 24px -4px hsl(0 0% 0% / 0.45);
+    --shadow-glow: 0 0 24px hsl(180 65% 65% / 0.45);
+    --shadow-accent-glow: 0 0 28px hsl(28 85% 65% / 0.55);
+  }
+}
+
+@layer base {
+
+  body {
+    color:hsl(var(--foreground));
+    background: var(--gradient-bg);
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .shadow-medium {
+    box-shadow: var(--shadow-medium);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-accent-glow {
+    box-shadow: var(--shadow-accent-glow);
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .gradient-warm {
+    background: var(--gradient-warm);
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  .transition-bounce {
+    transition: var(--transition-bounce);
+  }
+
+  /* Session animation */
+  @keyframes session-pulse {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+  }
+
+  .animate-session-pulse {
+    animation: session-pulse 2s ease-in-out infinite;
+  }
+
+  /* Pop-in animation for motivation */
+  @keyframes pop-in {
+    0% {
+      transform: scale(0.8) translateY(20px);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1.05) translateY(-5px);
+    }
+    100% {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .animate-pop-in {
+    animation: pop-in 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+}
